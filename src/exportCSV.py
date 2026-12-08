@@ -1,6 +1,7 @@
 print("Loading exportCSV.py")
 import math
 from pathlib import Path
+import pymxs
 from pymxs import runtime as rt
 
 def get_frame_no_str(frame_no):
@@ -76,8 +77,6 @@ def export_csv(cam, csv_path, start_frame, end_frame):
         return False
 
     try:
-        rt.animationRange = rt.Interval(start_frame,end_frame) # Set start and end frame of Time Segement.
-
         csv_path = Path(csv_path)
         
         csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -89,28 +88,27 @@ def export_csv(cam, csv_path, start_frame, end_frame):
         )
         
         for frame_no in range(int(start_frame),int(end_frame) + 1):
-            # with rt.atTime(frame_no):
-            rt.sliderTime = frame_no
-
-            tm = cam.transform
-
-            pos = tm.translation
-
-            heading, pitch, roll = (
-                get_heading_pitch_roll_from_tm(
-                    tm,
-                    0.0,
-                    0.0,
-                )
-            )
-
-            focal = get_cam_35mm_focal(cam)
-
-            image_name = ( get_render_output_frame_name(frame_no) )
+            image_name = get_render_output_frame_name(frame_no)
             if image_name is None:
                 print(f"Error: Could not find Frame name for {frame_no}")
-            else:
-                f.write(
+                continue
+
+            with pymxs.attime(frame_no):
+                tm = cam.transform
+
+                pos = tm.translation
+
+                heading, pitch, roll = (
+                    get_heading_pitch_roll_from_tm(
+                        tm,
+                        0.0,
+                        0.0,
+                    )
+                )
+
+                focal = get_cam_35mm_focal(cam)
+
+                row = (
                     f"{image_name},"
                     f"{pos.x:.4f},{pos.y:.4f},{pos.z:.4f},"
                     f"{heading:.5f},{pitch:.5f},{roll:.5f},"
@@ -119,6 +117,8 @@ def export_csv(cam, csv_path, start_frame, end_frame):
                     "0.0,0.0,0.0,0.0,"
                     "0.0,0.0\n"
                 )
+
+            f.write(row)
 
         f.close()
 
