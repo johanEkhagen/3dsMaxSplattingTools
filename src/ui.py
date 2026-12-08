@@ -101,11 +101,7 @@ class CSVExportUI(QtWidgets.QDialog):
         if filename:
             start_frame, end_frame = get_frame_range()
             cam = get_render_camera()
-
-            print("Hoo")
-            print(f"Camera: {cam}, file name: {filename}, frames: {start_frame}-{end_frame}")
-            print(export_csv)
-            print(type(export_csv))
+            
             export_csv(cam, filename, start_frame, end_frame)
 
 def show_ui():
