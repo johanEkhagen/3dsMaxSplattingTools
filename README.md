@@ -42,9 +42,8 @@ shot.0000.png,120.0000,-340.0000,150.0000,35.00000,80.00000,0.00000,35.00000,0.0
 
 - **Camera roll is not exported.** A camera that rolls (banks) will be wrong in the CSV.
 - Lens distortion and principal point offset are always written as zero.
-- Exporting **changes the scene state**: it sets the Active Time Segment to the export range and moves the time slider to each frame.
 - The `name` column assumes 4-digit frame padding (`shot.0000.png`). If your render output uses other naming, the names will not match the rendered files.
-- If the render view index points to a viewport that does not exist in the current layout, the tool switches the viewports to a 4-view layout.
+- If the render view index points to a viewport that does not exist in the current layout, the tool switches the viewports to a 4-view layout to get the actual camera in use.
 
 ## Files
 
